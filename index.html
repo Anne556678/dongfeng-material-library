@@ -673,10 +673,12 @@ function bootApp(DATA){
     if(!it) return;
     curIdx = idx;
 
+    const embedUrl = it.embed || (it.id ? 'https://open.douyin.com/player/video?vid=' + encodeURIComponent(it.id) + '&autoplay=1' : '');
+    const srcUrl = it.source_url || (it.id ? 'https://www.douyin.com/video/' + encodeURIComponent(it.id) : '');
     stage.querySelectorAll('video,iframe,.ph').forEach(n=>n.remove());
-    if(it.embed){
+    if(embedUrl){
       const f = document.createElement('iframe');
-      f.src = it.embed;
+      f.src = embedUrl;
       f.allow = 'autoplay; fullscreen; encrypted-media';
       f.setAttribute('allowfullscreen','');
       f.setAttribute('frameborder','0');
@@ -712,7 +714,7 @@ function bootApp(DATA){
         <div class="kpi"><b>${it.ratio? it.ratio : '—'}</b><span>赞播比</span></div>
       </div>
       <div class="acts">
-        ${it.source_url ? `<a href="${esc(it.source_url)}" target="_blank" rel="noopener">抖音打开</a>` : ''}
+        ${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener">抖音打开</a>` : ''}
         <button id="copyTitle" type="button">复制标题</button>
       </div>
       <div class="foot">数据快照：${esc(DATA.updated||'—')}　·　来源：${esc(DATA.source||'—')}</div>
@@ -814,7 +816,12 @@ function bootApp(DATA){
       baseKey, { name:'AES-GCM', length:256 }, false, ['decrypt']
     );
     const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64(L.iv) }, key, b64(L.ct));
-    return JSON.parse(new TextDecoder().decode(pt));
+    let bytes = new Uint8Array(pt);
+    if(L.gz){
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
   let busy = false;
   form.addEventListener('submit', async e => {
