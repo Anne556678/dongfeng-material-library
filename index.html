@@ -302,6 +302,13 @@
   .acts a:hover,.acts button:hover{border-color:rgba(254,44,85,.55);color:#fff;background:rgba(254,44,85,.14)}
   .info .foot{margin-top:16px;font-size:10.5px;color:var(--dim2);line-height:1.8}
 
+  /* ---------- 全页水印 ---------- */
+  .wm{
+    position:fixed;inset:0;z-index:350;pointer-events:none;user-select:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNjAnIGhlaWdodD0nMTcwJz48ZyB0cmFuc2Zvcm09J3JvdGF0ZSgtMjIgMTMwIDg1KSc+PHRleHQgeD0nMzAnIHk9JzkyJyBmb250LWZhbWlseT0nUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZicgZm9udC1zaXplPScxNicgZm9udC13ZWlnaHQ9JzYwMCcgZmlsbD0ncmdiYSgyNTUsMjU1LDI1NSwwLjA3NSknIGxldHRlci1zcGFjaW5nPScyJz7kuJzpo47nm7Tmkq3ov5DokKU8L3RleHQ+PC9nPjwvc3ZnPg==");
+    background-repeat:repeat;background-size:260px 170px;
+  }
+
   /* ---------- 授权锁屏 ---------- */
   .lock{
     position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;
@@ -389,6 +396,9 @@
 </head>
 <body>
 
+<!-- ===== 全页水印：东风直播运营 ===== -->
+<div class="wm" aria-hidden="true"></div>
+
 <!-- ===== 授权锁屏（数据是加密的，密码不对看不到任何素材） ===== -->
 <div class="lock" id="lock">
   <div class="lockCard">
@@ -410,7 +420,7 @@ window.SITE = {
   title:    '东风素材库',
   subtitle: '每天中午 12 点同步 · 高赞素材看板',
   // 顶栏中间的二维码，填了图路径才显示；不要就留空
-  qr:  { img:'', bold:'扫码领取', text:'另一份 AI+电商干货集锦' },
+  qr:  { img:'assets/qr.png', bold:'扫码添加', text:'东风直播运营' },
   // 顶栏右侧的机构简介，logo 留空就不显示
   club:{ logo:'', name:'', line1:'', line2:'' },
   // 每个类目右侧的「查看更多」外链，留空则隐藏
