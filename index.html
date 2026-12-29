@@ -419,7 +419,7 @@
 <script>
 window.SITE = {
   title:    '东风素材库',
-  subtitle: '每天中午 12 点同步 · 高赞素材看板',
+  subtitle: '每天中午 12 点自动核对 · 高赞素材看板',
   // 顶栏中间的二维码，填了图路径才显示；不要就留空
   qr:  { img:'assets/qr.png', bold:'扫码添加', text:'东风直播运营' },
   // 顶栏右侧的机构简介，logo 留空就不显示
@@ -524,9 +524,12 @@ function bootApp(DATA){
 
   /* ---------- 顶栏配置 ---------- */
   (function applySite(){
-    if(SITE.title) document.title = SITE.title + (DATA.date_label ? '（' + DATA.date_label + '已更新）' : '');
-    if(SITE.title) $('#pageTitle').textContent = SITE.title + (DATA.date_label ? '（' + DATA.date_label + '已更新）' : '');
-    if(SITE.subtitle) $('#pageSub').textContent = SITE.subtitle;
+    const dayOf = s => (s && s.length >= 10) ? (+s.slice(5,7) + '月' + (+s.slice(8,10)) + '日') : '';
+    const snapDay = dayOf(DATA.updated);
+    const label = DATA.date_label || dayOf(DATA.checked_at);
+    if(SITE.title) document.title = SITE.title + (label ? '（' + label + '已更新）' : '');
+    if(SITE.title) $('#pageTitle').textContent = SITE.title + (label ? '（' + label + '已更新）' : '');
+    if(SITE.subtitle) $('#pageSub').textContent = SITE.subtitle + (snapDay && snapDay !== label ? ' · 素材快照 ' + snapDay : '');
     if(SITE.qr && SITE.qr.img){
       $('#qrBox').classList.add('show');
       $('#qrImg').src = SITE.qr.img;
@@ -728,7 +731,7 @@ function bootApp(DATA){
         ${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener">抖音打开</a>` : ''}
         <button id="copyTitle" type="button">复制标题</button>
       </div>
-      <div class="foot">数据快照：${esc(DATA.updated||'—')}　·　来源：${esc(DATA.source||'—')}</div>
+      <div class="foot">数据快照：${esc(DATA.updated||'—')}　·　最近核对：${esc(DATA.checked_at||'—')}　·　来源：${esc(DATA.source||'—')}</div>
     `;
     info.querySelector('.closeBtn').onclick = closeModal;
     const cp = info.querySelector('#copyTitle');
@@ -812,7 +815,12 @@ function bootApp(DATA){
   const err = document.getElementById('lockErr');
   const btn = form.querySelector('button');
   const foot = document.getElementById('lockFoot');
-  foot.innerHTML = (L.date_label ? '<b>' + L.date_label + '</b> 已更新 · ' : '') + (L.count || 0) + ' 条素材 · 授权后查看';
+  const dayOf = s => (s && s.length >= 10) ? (+s.slice(5,7) + '月' + (+s.slice(8,10)) + '日') : '';
+  const snapDay = dayOf(L.updated);
+  const showSnap = snapDay && snapDay !== L.date_label;
+  foot.innerHTML = (L.date_label ? '<b>' + L.date_label + '</b> 已更新 · ' : '')
+    + (showSnap ? '素材快照 ' + snapDay + ' · ' : '')
+    + (L.count || 0) + ' 条素材 · 授权后查看';
 
   function b64(s){
     const bin = atob(s), u = new Uint8Array(bin.length);
