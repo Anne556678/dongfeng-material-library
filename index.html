@@ -529,7 +529,7 @@ function bootApp(DATA){
     const label = DATA.date_label || dayOf(DATA.checked_at);
     if(SITE.title) document.title = SITE.title + (label ? '（' + label + '已更新）' : '');
     if(SITE.title) $('#pageTitle').textContent = SITE.title + (label ? '（' + label + '已更新）' : '');
-    if(SITE.subtitle) $('#pageSub').textContent = SITE.subtitle + (snapDay && snapDay !== label ? ' · 素材快照 ' + snapDay : '');
+    if(SITE.subtitle) $('#pageSub').textContent = SITE.subtitle + (snapDay && snapDay !== label ? ' · 素材快照 ' + snapDay + '（对标站暂无更新）' : '');
     if(SITE.qr && SITE.qr.img){
       $('#qrBox').classList.add('show');
       $('#qrImg').src = SITE.qr.img;
